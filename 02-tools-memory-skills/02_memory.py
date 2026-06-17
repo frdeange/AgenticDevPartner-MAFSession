@@ -26,12 +26,15 @@ async def main() -> None:
         # A session keeps the conversation history across turns
         session = agent.create_session()
 
-        first = await agent.run("My favourite bakery is Manolo Bakes.", session=session)
-        print(f"Agent: {first}")
-
-        # The second turn relies on what was said in the first one (memory)
-        second = await agent.run("What did I say my favourite bakery was?", session=session)
-        print(f"Agent: {second}")
+        print("Chat with the agent (type 'exit' to quit).")
+        print("Tell it something, then ask about it later: it remembers.\n")
+        while True:
+            user_input = input("You: ")
+            if user_input.strip().lower() in {"exit", "quit"}:
+                break
+            # Passing the same session on every turn gives the agent memory
+            result = await agent.run(user_input, session=session)
+            print(f"Agent: {result}\n")
 
 if __name__ == "__main__":
     asyncio.run(main())

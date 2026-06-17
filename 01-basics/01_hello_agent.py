@@ -23,7 +23,7 @@ async def main() -> None:
             instructions="You are a friendly assistant. Keep your answers brief.",
         )
 
-        result = await agent.run("Can you tell me something about Manolo Bakes?")
+        result = await agent.run("Can you tell me something about Antrophic?")
         print(f"Agent: {result}")
 
 if __name__ == "__main__":

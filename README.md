@@ -26,16 +26,18 @@ az login               # for the Foundry agents
 
 | Demo | What it shows |
 |------|---------------|
-| [01_tools_mcp.py](02-tools-memory-skills/01_tools_mcp.py) | Agent calling a hosted MCP tool. |
-| [02_memory.py](02-tools-memory-skills/02_memory.py) | Multi-turn memory with `AgentSession`. |
-| [03_skills.py](02-tools-memory-skills/03_skills.py) | Agent Skills via `SkillsProvider` (local `humanizer` skill). |
+| [01_no_memory.py](02-tools-memory-skills/01_no_memory.py) | Interactive chat with no session — the agent forgets previous turns. |
+| [01_memory.py](02-tools-memory-skills/01_memory.py) | Interactive chat with `AgentSession` — the agent remembers across turns. |
+| [03_tools_mcp.py](02-tools-memory-skills/03_tools_mcp.py) | Agent calling a hosted MCP tool (DevUI). |
+| [04_skills.py](02-tools-memory-skills/04_skills.py) | Agent Skills via `SkillsProvider` (local `humanizer` skill) (DevUI). |
+| [05_middleware.py](02-tools-memory-skills/05_middleware.py) | Agent middleware that masks PII (Azure AI Language) before the model sees it (DevUI). |
 
 ## Level 3 — Workflows (`03-workflows/`)
 
 | Demo | What it shows |
 |------|---------------|
-| [01_sequential_multiprovider.py](03-workflows/01_sequential_multiprovider.py) | Sequential workflow mixing providers (Gemini → Foundry). |
-| [02_holidays_intro.py](03-workflows/02_holidays_intro.py) | Minimal travel-planning chain — a bridge to the end-to-end app. |
+| [01_sequential_multiprovider.py](03-workflows/01_sequential_multiprovider.py) | Sequential workflow mixing providers (Gemini → Foundry) (DevUI). |
+| [02_holidays_intro.py](03-workflows/02_holidays_intro.py) | Minimal travel-planning chain — a bridge to the end-to-end app (DevUI). |
 
 ## Level 4 — End to end (`04-end-to-end/`)
 
