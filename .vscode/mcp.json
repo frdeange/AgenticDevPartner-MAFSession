@@ -1,0 +1,19 @@
+{
+	"servers": {
+		"Web-IQ": {
+			"url": "https://api.microsoft.ai/v3/mcp",
+			"type": "http",
+			"headers": {
+				"x-apikey": "${input:webiq-apikey}"
+			}
+		}
+	},
+	"inputs": [
+		{
+			"id": "webiq-apikey",
+			"type": "promptString",
+			"description": "Microsoft Web IQ API Key (x-apikey)",
+			"password": true
+		}
+	]
+}
