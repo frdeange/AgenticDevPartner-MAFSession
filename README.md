@@ -193,6 +193,14 @@ flowchart LR
     S --> O([📄 One polished answer])
 ```
 
+<div align="center">
+
+![Concurrent travel workflow](docs/images/0303_ConcurrentTravel_screenshoot.png)
+
+<sub>The concurrent travel workflow running in the DevUI: three experts in parallel, merged by the synthesizer.</sub>
+
+</div>
+
 ### 🔴 Level 4 — End to end (`04-end-to-end/`)
 
 > *The full multi-agent application: agents + MCP servers + a React frontend.*
