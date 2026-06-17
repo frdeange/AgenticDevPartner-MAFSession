@@ -13,7 +13,7 @@ It is shown in two acts:
 trip_concierge ─▶ flights_agent ─▶ weather_agent ─▶ activities_agent ─▶ trip_planner
 ```
 
-`03-workflows/02_holidays_intro.py` in this repo is a minimal version of that chain, used as a bridge into this app.
+`03-workflows/03_concurrent_travel.py` in this repo is a minimal version of that chain, used as a bridge into this app.
 
 ## Run
 

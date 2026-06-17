@@ -36,8 +36,9 @@ az login               # for the Foundry agents
 
 | Demo | What it shows |
 |------|---------------|
-| [01_sequential_multiprovider.py](03-workflows/01_sequential_multiprovider.py) | Sequential workflow mixing providers (Gemini → Foundry) (DevUI). |
-| [02_holidays_intro.py](03-workflows/02_holidays_intro.py) | Minimal travel-planning chain — a bridge to the end-to-end app (DevUI). |
+| [01_sequential_branding.py](03-workflows/01_sequential_branding.py) | Sequential workflow: a 4-agent branding chain across 3 providers, with structured output (JSON) and a tool that writes the landing page (DevUI). |
+| [02_handoff_support.py](03-workflows/02_handoff_support.py) | Handoff workflow: a triage agent routes customers to billing, orders or tech specialists (DevUI). |
+| [03_concurrent_travel.py](03-workflows/03_concurrent_travel.py) | Concurrent workflow: 3 travel experts run in parallel, then a synthesizer agent (with the humanizer skill) merges them into one answer (DevUI). |
 
 ## Level 4 — End to end (`04-end-to-end/`)
 
