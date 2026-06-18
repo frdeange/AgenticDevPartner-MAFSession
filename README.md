@@ -58,6 +58,7 @@ flowchart LR
   - [③ Workflows](#-level-3--workflows-03-workflows)
   - [④ End to end](#-level-4--end-to-end-04-end-to-end)
 - [🖥️ DevUI](#️-devui--your-control-room)
+- [☁️ Deploy to Azure (Terraform)](#️-deploy-to-azure-terraform)
 - [🧰 Tech stack](#-tech-stack)
 - [🩹 Troubleshooting](#-troubleshooting)
 - [📄 License](#-license)
@@ -231,6 +232,10 @@ It runs in two acts:
 
 `03-workflows/03_concurrent_travel.py` in this repo is a minimal version of that chain — the bridge into the full app. See [04-end-to-end/README.md](04-end-to-end/README.md) for run instructions.
 
+> ☁️ **Want it running in Azure?** The [Infra/](Infra/) folder ships Terraform that
+> provisions the whole cloud stack (ACR, Container Apps, Foundry, Language,
+> monitoring) in one command. See [☁️ Deploy to Azure](#️-deploy-to-azure-terraform).
+
 ---
 
 ## 🖥️ DevUI — your control room
@@ -245,6 +250,37 @@ python 01-basics/05_devui.py   # ➜ http://localhost:8080
 
 ---
 
+## ☁️ Deploy to Azure (Terraform)
+
+The [Infra/](Infra/) folder contains a structured **Terraform** project that
+provisions everything needed to run the end-to-end **Travel Concierge** app in
+Azure — you pick the **resource group name** and **region**, it does the rest.
+
+[![Terraform](https://img.shields.io/badge/Terraform-7B42BC?style=flat-square&logo=terraform&logoColor=white)](Infra/)
+[![Azure Container Apps](https://img.shields.io/badge/Azure-Container%20Apps-0078D4?style=flat-square&logo=microsoftazure&logoColor=white)](Infra/)
+
+**What it deploys:** Container Registry · Container Apps Environment + 5 apps
+(backend, frontend, 3 MCP servers) · Azure AI Foundry (+ model deployment &
+project) · Azure AI Language · Log Analytics + Application Insights — with all
+the managed-identity RBAC wired automatically.
+
+```bash
+cd Infra
+cp terraform.tfvars.example terraform.tfvars   # set project_name / location
+
+az login
+terraform init
+terraform apply                                # phase 1: infra (placeholder images)
+
+./scripts/build-and-deploy.sh ../MAFExampleHolidaysApp   # phase 2: build & roll out
+```
+
+> 🐔🥚 It's a **two-phase** deploy: the apps first boot from a public placeholder
+> image (the ACR is empty on first apply), then phase 2 builds the real images
+> and re-applies. Full details in [Infra/README.md](Infra/README.md).
+
+---
+
 ## 🧰 Tech stack
 
 | | |
@@ -254,6 +290,7 @@ python 01-basics/05_devui.py   # ➜ http://localhost:8080
 | **Observability** | OpenTelemetry + [`azure-monitor-opentelemetry`](https://pypi.org/project/azure-monitor-opentelemetry/) |
 | **Tools** | Model Context Protocol (MCP) — hosted & streamable HTTP |
 | **PII** | [`azure-ai-textanalytics`](https://pypi.org/project/azure-ai-textanalytics/) (Azure AI Language) |
+| **Infra as Code** | Terraform (`azurerm`) → Azure Container Apps · Foundry · see [Infra/](Infra/) |
 | **Runtime** | Python 3.13 · Dev Container · Docker · Node.js |
 
 ---

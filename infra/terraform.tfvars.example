@@ -1,0 +1,24 @@
+# Copy to terraform.tfvars and adjust. All values are optional; the defaults
+# reproduce the original deployment.
+
+# --- Naming & location -----------------------------------------------------
+project_name        = "agenticdevp"
+# resource_group_name = "rg-agenticdevp"   # defaults to rg-{project_name}
+location            = "spaincentral"
+language_location   = "swedencentral"
+
+# --- Model -----------------------------------------------------------------
+# model_name     = "gpt-5.2"
+# model_version  = "2025-12-11"
+# model_capacity = 50
+# model_sku_name = "GlobalStandard"
+
+# --- Images (leave empty on first apply, then set after pushing to ACR) -----
+# The three MCP servers share a single image; each app selects its server via
+# the container command, wired automatically by Terraform.
+# backend_image  = "app-backend:latest"
+# frontend_image = "app-frontend:latest"
+# mcp_image      = "app-mcp:latest"
+
+# --- Access ----------------------------------------------------------------
+# grant_current_user_ai_access = true
